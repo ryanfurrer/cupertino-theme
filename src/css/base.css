@@ -146,13 +146,33 @@ file-tree-container {
   border-color: transparent !important;
   box-shadow: none !important;
 }
-[data-user-message-bubble] a {
+/* The app recolors only some of a bubble's contents, so anything else keeps page colors on top of the blue. */
+.bg-message {
+  --contrast-foreground: #fff;
+  --contrast-muted-foreground: #fff;
+  --contrast-icon-muted: #fff;
+  --context-chip-message: #fff;
+  --context-chip-message-ink: #fff;
+  --mac-tertiary: #fff;
+  --mac-fill-pressed: rgb(0 0 0 / .18);
+  --accent: rgb(0 0 0 / .18);
+}
+.bg-message .chat-markdown-codeblock {
+  --contrast-foreground: var(--code-foreground);
+  --contrast-muted-foreground: var(--code-foreground);
+  --mac-tertiary: var(--code-foreground);
+  --accent: color-mix(in srgb, var(--code-foreground) 12%, transparent);
+}
+.bg-message .user-message-markdown :not(pre) > code {
+  background: rgb(0 0 0 / .18);
+}
+.bg-message a {
   color: #fff !important;
   background-image: none !important;
   text-decoration: underline !important;
   text-underline-offset: 2px;
 }
-[data-user-message-bubble] ::selection {
+.bg-message ::selection {
   background: rgb(0 0 0 / .4);
   color: #fff;
 }
