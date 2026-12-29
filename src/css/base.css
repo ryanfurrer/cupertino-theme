@@ -1,0 +1,239 @@
+/* A superellipse looks tighter than an arc at the same radius, so these radii are about 1.5x larger. */
+:root {
+  --radius: 18px;
+  --control-radius: 14px;
+  --mac-corner: superellipse(1.7);
+  --mac-blue: #0071e3;
+  --mac-blue-hover: #0066cc;
+  --mac-fill-hover: #e2e2e7;
+  --mac-fill-pressed: #d8d8dd;
+  --mac-tertiary: #656569;
+  --mac-popup: #f8f8fa;
+  --mac-edge: rgb(0 0 0 / .12);
+  --mac-highlight: rgb(255 255 255 / .7);
+  --mac-ease: cubic-bezier(.2, .9, .3, 1);
+  /* The app uses 300-400 on dark surfaces, 600-700 on light ones, and 500 for dots. */
+  --color-blue-400: #6cb4ff;
+  --color-blue-500: #0071e3;
+  --color-blue-600: #0066cc;
+  --color-blue-700: #0066cc;
+  --color-sky-300: #a8d4ff;
+  --color-sky-400: #6cb4ff;
+  --color-sky-500: #0071e3;
+  --color-sky-600: #0058b0;
+  --color-sky-700: #0058b0;
+  --color-indigo-300: #c2c0ff;
+  --color-indigo-400: #a5a3ff;
+  --color-indigo-500: #5856d6;
+  --color-indigo-600: #4f4dcb;
+  --color-violet-300: #e8b5ff;
+  --color-violet-400: #da8fff;
+  --color-violet-500: #af52de;
+  --color-violet-600: #7d3c9e;
+  --color-violet-700: #7d3c9e;
+  --color-emerald-300: #4be374;
+  --color-emerald-400: #30d158;
+  --color-emerald-500: #34c759;
+  --color-emerald-600: #1b6e30;
+  --color-emerald-700: #1b6e30;
+  --color-green-400: #30d158;
+  --color-green-500: #34c759;
+  --color-green-600: #1b6e30;
+  --color-orange-400: #ff9f0a;
+  --color-orange-500: #ff9500;
+  --color-orange-600: #b25000;
+  --color-red-300: #ffaaa5;
+  --color-red-400: #ff8a84;
+  --color-red-500: #ff3b30;
+  --color-red-600: #bc0012;
+  --color-red-700: #b00012;
+}
+.dark {
+  --mac-fill-hover: #424246;
+  --mac-fill-pressed: #48484b;
+  --mac-tertiary: #a0a0a5;
+  --mac-popup: #303033;
+  --mac-edge: rgb(0 0 0 / .55);
+  --mac-highlight: rgb(255 255 255 / .12);
+}
+body,
+[data-slot="sidebar-inner"] {
+  background-image: none !important;
+}
+svg.lucide {
+  stroke-width: 1.75;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+/* Stacked opacity steps fall below readable contrast, so they share one tertiary label color. */
+:is([class~="text-muted-foreground/45"], [class~="text-muted-foreground/50"], [class~="text-muted-foreground/55"], [class~="text-muted-foreground/60"], [class~="text-muted-foreground/65"], [class~="text-muted-foreground/70"], [class~="text-muted-foreground/72"], [class~="text-muted-foreground/75"], [class~="text-muted-foreground/80"], [class~="text-muted-foreground/85"], [class~="text-secondary-label/70"]) {
+  color: var(--mac-tertiary);
+}
+:is([class~="text-sidebar-muted-foreground/75"], [class~="text-sidebar-muted-foreground/80"]) {
+  color: var(--sidebar-muted-foreground);
+}
+[data-slot="sidebar"] {
+  --mac-tertiary: var(--sidebar-muted-foreground);
+}
+.text-success {
+  color: var(--success-foreground);
+}
+.text-info {
+  color: var(--info-foreground);
+}
+.dark .text-primary {
+  color: #6cb4ff;
+}
+.uppercase[class*="tracking-wid"] {
+  letter-spacing: .04em;
+}
+[class*="rounded"]:not([class*="rounded-full"], [class*="rounded-(--thumb-size)"], [data-slot="switch"]),
+[class*="rounded"]:not([class*="rounded-full"], [class*="rounded-(--thumb-size)"], [data-slot="switch"])::before,
+[class*="rounded"]:not([class*="rounded-full"], [class*="rounded-(--thumb-size)"], [data-slot="switch"])::after,
+[data-user-message-bubble],
+.chat-markdown-codeblock {
+  corner-shape: var(--mac-corner);
+}
+/* Children that inherit a circle or pill radius must stay circular. */
+:is([class*="rounded-full"], [class*="--control-radius:999px"]) [class*="rounded-[inherit]"],
+[class*="--control-radius:999px"] [class*="rounded"][class*="control-radius"],
+[class*="--control-radius:999px"] [class*="rounded"][class*="control-radius"]::before {
+  corner-shape: round;
+}
+/* At 28px and below, the standard control radius would round a button completely. */
+:is(:is([data-slot="button"], [class*="transition-[box-shadow,scale]"]), [data-slot="toggle"], [data-slot="toggle-group-item"]):is([class*="sm:h-6"], [class*="sm:h-7"], [class*="sm:min-h-6"], [class*="sm:min-h-7"], [class*="sm:size-6"], [class*="sm:size-7"], [class*="rounded-md"], [class*="rounded-sm"]),
+button[class*="rounded-(--control-radius)"][class*="h-7"] {
+  --control-radius: 9px;
+  --radius: 11px;
+  --radius-md: 9px;
+  --radius-sm: 7px;
+}
+:is([data-slot="button"], [class*="transition-[box-shadow,scale]"])[class*="size-4 p-0"] {
+  --control-radius: 6px;
+}
+:is([data-slot="button"], [class*="transition-[box-shadow,scale]"])[class*="bg-primary/90"]:is(:hover, [data-pressed]) {
+  background-color: var(--mac-blue-hover);
+}
+:is([data-slot="button"], [class*="transition-[box-shadow,scale]"])[class*="bg-secondary/90"]:is(:hover, [data-pressed]) {
+  background-color: var(--mac-fill-hover);
+}
+:is([data-slot="button"], [class*="transition-[box-shadow,scale]"])[class*="data-pressed:bg-accent"][data-pressed] {
+  background-color: var(--mac-fill-pressed);
+}
+/* The dark error color is tuned for text; white labels need a deeper red behind them. */
+.dark :is([data-slot="button"], [class*="transition-[box-shadow,scale]"])[class*="bg-destructive/90"] {
+  border-color: #d70015;
+  background-color: #d70015;
+}
+.dark :is([data-slot="button"], [class*="transition-[box-shadow,scale]"])[class*="bg-destructive/90"]:is(:hover, [data-pressed]) {
+  background-color: #bc0012;
+}
+:is([data-slot="button"], [class*="transition-[box-shadow,scale]"]):active:not(:disabled) {
+  filter: brightness(.92);
+}
+[class*="rounded-[25%]"] {
+  border-radius: 37%;
+}
+/* The file tree sits in a shadow root that corner-shape cannot reach, so it keeps arc-sized radii. */
+file-tree-container {
+  --radius-md: 10px;
+}
+.chat-markdown-codeblock {
+  border-radius: 18px !important;
+}
+[data-user-message-bubble] {
+  border-radius: 27px !important;
+  border-color: transparent !important;
+  box-shadow: none !important;
+}
+[data-user-message-bubble] a {
+  color: #fff !important;
+  background-image: none !important;
+  text-decoration: underline !important;
+  text-underline-offset: 2px;
+}
+[data-user-message-bubble] ::selection {
+  background: rgb(0 0 0 / .4);
+  color: #fff;
+}
+[data-slot="composer-host"] {
+  box-shadow: 0 0 0 .5px var(--mac-edge), 0 8px 24px rgb(0 0 0 / .08);
+}
+[data-slot="menu-popup"],
+[data-slot="select-popup"],
+[data-slot="popover-popup"] {
+  box-shadow: 0 0 0 .5px var(--mac-edge), inset 0 .5px 0 var(--mac-highlight), 0 12px 36px rgb(0 0 0 / .22) !important;
+}
+[data-slot="dialog-popup"] {
+  box-shadow: 0 0 0 .5px var(--mac-edge), inset 0 .5px 0 var(--mac-highlight), 0 24px 70px rgb(0 0 0 / .32) !important;
+}
+@media (prefers-reduced-transparency: no-preference) {
+  [data-slot="menu-popup"],
+  [data-slot="select-popup"],
+  [data-slot="popover-popup"] {
+    background: color-mix(in srgb, var(--mac-popup) 84%, transparent) !important;
+    -webkit-backdrop-filter: blur(30px) saturate(180%);
+    backdrop-filter: blur(30px) saturate(180%);
+  }
+}
+@media (prefers-contrast: more) {
+  :root {
+    --mac-edge: rgb(0 0 0 / .6);
+    --mac-tertiary: var(--muted-foreground);
+  }
+  .dark {
+    --mac-edge: rgb(255 255 255 / .6);
+  }
+  [data-slot="menu-popup"],
+  [data-slot="select-popup"],
+  [data-slot="popover-popup"] {
+    background: var(--mac-popup) !important;
+  }
+}
+[data-slot="menu-popup"] [data-highlighted],
+[data-slot="select-popup"] [data-highlighted] {
+  background: var(--mac-blue) !important;
+  color: #fff !important;
+}
+[data-slot="menu-popup"] [data-highlighted] *,
+[data-slot="select-popup"] [data-highlighted] * {
+  color: inherit !important;
+}
+/* Like native macOS menus: open at once, fade on close. */
+:is([data-slot="menu-popup"], [data-slot="select-popup"])[data-ending-style]:not([data-instant]) {
+  opacity: 0;
+  transition: opacity .12s ease-out;
+}
+:is([data-slot="button"], [class*="transition-[box-shadow,scale]"]) {
+  transition: background-color .12s ease-out, color .12s ease-out, box-shadow .15s ease-out, scale .15s ease-out;
+}
+@media (prefers-reduced-motion: no-preference) {
+  [data-slot="popover-popup"],
+  [data-slot="dialog-popup"] {
+    transition-timing-function: var(--mac-ease);
+  }
+  :is([data-slot="popover-popup"], [data-slot="dialog-popup"], [data-slot="dialog-backdrop"])[data-ending-style]:not([data-instant]) {
+    transition-duration: .14s;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  :is([data-slot="popover-popup"], [data-slot="dialog-popup"], [data-slot="tooltip-popup"]):is([data-starting-style], [data-ending-style]),
+  :is([data-slot="button"], [class*="transition-[box-shadow,scale]"]):active {
+    scale: 1 !important;
+  }
+}
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  border: 2px solid transparent;
+  border-radius: 999px;
+  background: rgb(128 128 132 / .65) content-box;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgb(128 128 132 / .95) content-box;
+}

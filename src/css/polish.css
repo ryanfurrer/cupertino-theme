@@ -1,0 +1,29 @@
+[data-chat-composer-form] button svg.lucide-paperclip {
+  translate: 0 0;
+}
+[data-chat-composer-form] button svg[viewBox="0 0 14 14"] {
+  translate: 0 .5px;
+}
+[data-chat-composer-form] [class*="bg-(--provider-accent)"] {
+  background: var(--mac-fill-pressed) !important;
+  color: var(--foreground);
+}
+/* Card titles start at the same 36px edge as titles nested under a project. */
+[data-testid="sidebar-row-card"] > div > div:not(:first-child) {
+  padding-inline-start: 26px;
+}
+[data-testid="sidebar-row-card"] > div > div:first-child {
+  margin-inline-start: -4px;
+}
+/* The chevron glyph sits 3px inside its box, so this lines its edge up with the times. */
+[data-slot="sidebar"] svg.lucide-chevron-down.size-3.text-icon-muted {
+  translate: 3px 0;
+}
+[data-slot="sidebar"] img[class*="rounded-[25%]"] {
+  inline-size: 16px;
+  block-size: 16px;
+  filter: saturate(.85);
+}
+:not(:hover)::-webkit-scrollbar-thumb {
+  background: transparent;
+}

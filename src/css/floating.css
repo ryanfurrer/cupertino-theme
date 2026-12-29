@@ -1,0 +1,30 @@
+/* Only the panel is inset: moving the content down would misalign it with the window buttons. */
+[data-slot="sidebar-container"] {
+  border: 0;
+  background: var(--background);
+}
+[data-slot="sidebar-container"]::before {
+  content: "";
+  position: absolute;
+  inset: 8px;
+  z-index: -1;
+  border-radius: 20px;
+  corner-shape: var(--mac-corner);
+  background: var(--sidebar);
+  box-shadow: 0 0 0 .5px var(--mac-edge), inset 0 .5px 0 var(--mac-highlight), 0 4px 16px rgb(0 0 0 / .08);
+}
+[data-slot="sidebar-container"] > [data-slot="sidebar-inner"] {
+  padding-inline: 8px;
+  padding-block-end: 8px;
+  background: transparent;
+}
+/* The app sizes the sidebar's minimum width to this header exactly, so it can't absorb the panel's inset. */
+[data-slot="sidebar-container"] [class*="h-[var(--workspace-topbar-height)]"] {
+  margin-inline: -8px;
+}
+[data-slot="sidebar-container"] :has(> [aria-label="Go back"]) {
+  margin-inline-start: -4px;
+}
+[data-slot="sidebar-container"] :is([aria-label="Go back"], [aria-label="Go forward"]) {
+  inline-size: 26px;
+}
