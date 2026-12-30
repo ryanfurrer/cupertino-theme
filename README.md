@@ -34,6 +34,14 @@ Both include light and dark modes, and:
 
 To undo it, select another theme in the same place. You can then remove this one.
 
+### Optional: two-line sidebar rows
+
+With this on, a thread's title gets the first line, and its issues, pull requests and status share the second. These are T3 Code settings, so the theme can't turn them on for you.
+
+1. In Settings, search for **Boring sidebar (group by project)** and turn it on.
+2. Turn on **Two-line folder rows**, which appears just below it.
+3. To hide the agent logo, search for **Sidebar thread rows** and move the agent item to the hidden items. Threads with nothing else to show then stay on one line.
+
 ## Compatibility
 
 Made for the macOS desktop app and last built against `0.1.19-nightly.20261228.6939`. The theme relies on the app's internal markup, so an update can break parts of it. If something looks off, please open an issue with your app version and a screenshot.
