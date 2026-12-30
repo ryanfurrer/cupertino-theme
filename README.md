@@ -27,12 +27,14 @@ Both include light and dark modes, and:
 
 ## Install
 
-1. Download one of the theme files above.
+1. Download the latest [macOS Floating](https://github.com/ryanfurrer/cupertino-theme/releases/latest/download/macos-floating.json) or [macOS](https://github.com/ryanfurrer/cupertino-theme/releases/latest/download/macos.json) theme.
 2. In T3 Code, open the Appearance settings and choose **Add theme**.
 3. Import the file, or paste its contents.
 4. Select the theme for both light and dark mode.
 
 To undo it, select another theme in the same place. You can then remove this one.
+
+T3 Code doesn't update imported themes. To get a newer version, download it from [Releases](https://github.com/ryanfurrer/cupertino-theme/releases/latest) and import it again. To hear about new versions, choose **Watch → Custom → Releases** on this page.
 
 ### Optional: two-line sidebar rows
 
