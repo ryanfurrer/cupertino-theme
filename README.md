@@ -66,6 +66,8 @@ This rebuilds both files in `themes/`. It needs Python 3.9 or later and nothing 
 | `src/css/floating.css` | The floating sidebar |
 | `src/icons/` | Interface icons, named after the Lucide icons they replace |
 
+To release, add a `## vX.Y.Z` section to `CHANGELOG.md`, commit, then push a matching tag. GitHub Actions publishes both themes with those notes.
+
 ## License
 
 [MIT](LICENSE). The interface icons are original drawings, not Apple's SF Symbols. T3 Code and macOS are trademarks of their respective owners and are named here only to say what the theme works with.
