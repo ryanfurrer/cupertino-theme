@@ -36,7 +36,7 @@ To undo it, select another theme in the same place. You can then remove this one
 
 ### Optional: two-line sidebar rows
 
-With this on, a thread's title gets the first line, and its issues, pull requests and status share the second. These are T3 Code settings, so the theme can't turn them on for you.
+With this on, a thread's issues and pull requests move to a quiet second line, which leaves more room for the title. Working and Done show as symbols, and statuses that need you keep their words. These are T3 Code settings, so the theme can't turn them on for you.
 
 1. In Settings, search for **Boring sidebar (group by project)** and turn it on.
 2. Turn on **Two-line folder rows**, which appears just below it.

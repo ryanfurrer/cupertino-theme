@@ -27,22 +27,14 @@
 :not(:hover)::-webkit-scrollbar-thumb {
   background: transparent;
 }
-/* Two-line folder rows: the title keeps line one, and the status or time shares line two with the details. */
-[data-testid="sidebar-row-folder"]:is(:has(> div + div), :has(> div:first-child > span[class*="min-w-8"] > span:first-child > .font-medium)) {
-  --mac-status-space: 56px;
-  & > div:first-child > span[class*="min-w-8"] {
-    position: absolute;
-    inset-block-end: 6px;
-    inset-inline-end: 10px;
-    block-size: 16px;
-  }
-  & > div + div {
-    padding-inline-end: var(--mac-status-space);
-  }
+/* Statuses that need nothing from the user shrink to their symbol. The row's label still names them. */
+[data-testid="sidebar-row-folder"] > div:first-child > span[class*="min-w-8"] > span:first-child > .font-medium:is(.text-info-foreground, .text-success-foreground) {
+  gap: 0;
+  font-size: 0;
 }
-[data-testid="sidebar-row-folder"]:has(> div:first-child > span[class*="min-w-8"] > span:first-child > .font-medium) {
-  --mac-status-space: 88px;
-  &:not(:has(> div + div)) {
-    padding-block-end: 24px;
-  }
+[data-testid="sidebar-row-folder"] > div + div {
+  margin-block-start: 0;
+}
+[data-testid="sidebar-row-folder"]:not(:hover, :focus-within) > div + div [class~="contents"] {
+  color: var(--sidebar-muted-foreground);
 }
